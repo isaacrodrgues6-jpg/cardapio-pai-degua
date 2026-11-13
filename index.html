@@ -422,26 +422,25 @@ async function groupMessage(){
    });
    if(!res.ok){throw new Error(await res.text())}
    const lines=[
-     '🍔 *PEDIDO PAI D’ÉGUA*',
+     '*PEDIDO PAI D\'EGUA*',
      '',
-     `👤 ${name}`,
-     `📱 ${phone}`,
-     `📦 ${fulfillment==='Delivery'?'ENTREGA':'RETIRADA'}`,
+     `Cliente: ${name}`,
+     `Telefone: ${phone}`,
+     `Tipo: ${fulfillment==='Delivery'?'ENTREGA':'RETIRADA'}`,
      '',
-     '*ITENS*',
-     ...arr.map(x=>`• ${x.qty}x ${x.name}${x.variant?' ('+x.variant+')':''} — ${money(x.qty*x.price)}`)
+     '*ITENS DO PEDIDO*',
+     ...arr.map(x=>`${x.qty}x ${x.name}${x.variant?' ('+x.variant+')':''} - ${money(x.qty*x.price)}`)
    ];
-   if(obs)lines.push(`📝 Obs.: ${obs}`);
+   if(obs)lines.push(`Observacoes: ${obs}`);
    if(fulfillment==='Delivery'){
-     lines.push(`📍 ${address}`);
-     lines.push(`🗺️ Localização: https://www.google.com/maps?q=${deliveryLocation.lat},${deliveryLocation.lon}`);
-     lines.push(`🛵 Taxa: ${money(fee)}`);
+     lines.push('',`Endereco: ${address}`);
+     lines.push(`Localizacao: https://www.google.com/maps?q=${deliveryLocation.lat},${deliveryLocation.lon}`);
+     lines.push(`Taxa de entrega: ${money(fee)}`);
    }
-   lines.push('');
-   lines.push(`💰 *TOTAL: ${money(orderTotal)}*`);
-   lines.push(`💳 Pagamento: ${payment}${fulfillment==='Delivery'?' na entrega':' na retirada'}`);
-   lines.push('⏱️ Tempo estimado: 40 minutos');
-   if(payment==='Dinheiro')lines.push(`💵 Troco: ${change||'Não precisa'}`);
+   lines.push('',`*TOTAL: ${money(orderTotal)}*`);
+   lines.push(`Pagamento: ${payment}${fulfillment==='Delivery'?' na entrega':' na retirada'}`);
+   lines.push('Tempo estimado: 40 minutos');
+   if(payment==='Dinheiro')lines.push(`Troco para: ${change||'Nao precisa'}`);
    const url=`https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
    status.hidden=false;status.textContent='Pedido registrado. ';const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Abrir pedido no WhatsApp';status.append(link);
    if(waWindow&&!waWindow.closed)waWindow.location.replace(url);
